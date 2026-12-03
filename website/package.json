@@ -1,0 +1,17 @@
+{
+  "name": "jack-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "dev": "npm run assets && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "npm run assets && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "test": "node --test tests/static.test.mjs",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.2",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13"
+  }
+}

@@ -1,0 +1,59 @@
+---
+title: Getting Started
+description: Reproducible installation and minimal safe quickstart for JACK CLI and JACK Desktop from source.
+---
+
+import { cliVersion, desktopVersion, milestone } from '../../lib/canonical.mjs';
+
+JACK intentionally separates its stable CLI foundation (<code>v{cliVersion()}</code>) from its experimental Desktop + Easy Pairing preview (bundle <code>{desktopVersion()}</code>, repository milestone <code>v{milestone()}</code>).
+
+## Option A — JACK CLI (`bin/jack` on Arch/CachyOS & Ubuntu Linux)
+
+Prerequisites: Bash, Git, OpenSSH client (`openssh` / `openssh-client`), and optionally Tailscale.
+
+```bash
+# 1. Clone and install user-level symlink (~/.local/bin/jack)
+git clone https://github.com/mmontielpz/jack
+cd jack
+./scripts/setup-workstation.sh
+export PATH="$HOME/.local/bin:$PATH"
+
+# 2. Verify CLI and prerequisites
+jack --version
+jack doctor
+
+# 3. Register a device and set default
+jack add lab                  # interactive preview + confirmation
+jack devices
+jack default lab --yes
+
+# 4. Check status and connect
+jack status lab
+jack                          # connects to default device (or: jack connect lab)
+
+# 5. Safe uninstall (removes symlink only; preserves config, keys, known_hosts)
+jack uninstall
+```
+
+Installers require explicit `yes` consent before creating or removing `~/.local/bin/jack` and never modify system packages, services, `~/.config/jack/config`, or `~/.ssh/known_hosts`.
+
+## Option B — Building & Testing JACK Desktop From Source
+
+See [`desktop/README.md`](https://github.com/mmontielpz/jack/blob/main/desktop/README.md) for OS-specific WebView/toolchain prerequisites (`webkit2gtk-4.1` on Linux, Xcode CLT on macOS, MSVC + WebView2 on Windows 11).
+
+```bash
+# 1. Easy Pairing Rust cryptographic & protocol tests
+cargo test --manifest-path easy-pairing/Cargo.toml
+
+# 2. Tauri backend unit & IPC tests
+cargo test --manifest-path desktop/src-tauri/Cargo.toml
+
+# 3. Frontend lint, build, and Vitest suite
+npm --prefix desktop ci
+npm --prefix desktop run lint
+npm --prefix desktop run build
+npm --prefix desktop test -- --run
+
+# 4. Build native desktop bundle for your current OS
+cd desktop && npx tauri build
+```

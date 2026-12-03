@@ -1,0 +1,50 @@
+---
+title: Brand Assets & Provenance
+description: JACK graphite, white, and orange visual identity, canonical SVG marks, contrast rules, and honest provenance disclosure.
+---
+
+JACK's visual identity pairs **Graphite (`#181A1D`)**, **White (`#FFFFFF`)**, and **Orange (`#FF6B00` accent)** with a flat geometric J-shaped 3.5 mm audio plug and cable symbol and original outlined lettering.
+
+:::note[Provenance Disclosure]
+As documented in [`docs/branding.md`](https://github.com/mmontielpz/jack/blob/main/docs/branding.md), all canonical SVGs under `assets/brand/` were authored in Slice 13 to reconstruct the Product Owner's approved written direction (graphite, white, vivid orange, J-shaped cable, audio connector, bold contemporary lettering). They do **not** claim pixel-perfect fidelity to an unavailable original concept image, and they do not imply affiliation with the JACK Audio Connection Kit or trademark clearance.
+:::
+
+## Primary Wordmark & Icons
+
+<div class="asset-frame">
+  <img src="/jack/brand/logo.svg" alt="JACK canonical logo (760x256)" />
+</div>
+
+<div class="icon-row">
+  <div class="icon-tile">
+    <img src="/jack/brand/icon-dark.svg" alt="JACK dark icon" />
+    <strong>Dark Icon</strong>
+  </div>
+  <div class="icon-tile light-bg">
+    <img src="/jack/brand/icon-light.svg" alt="JACK light icon" />
+    <strong>Light Icon</strong>
+  </div>
+  <div class="icon-tile light-bg">
+    <img src="/jack/brand/mark-monochrome.svg" alt="JACK monochrome mark" />
+    <strong>Monochrome</strong>
+  </div>
+</div>
+
+## Social Preview (1280 × 640)
+
+Exported directly from canonical `assets/brand/social-preview.svg` via `rsvg-convert`:
+
+<div class="asset-frame">
+  <img src="/jack/brand/social-preview.png" alt="JACK 1280x640 GitHub social preview" />
+</div>
+
+## Color Palette & Contrast Rules
+
+| Token | HEX | Role & Contrast Guidance |
+| --- | --- | --- |
+| Graphite | `#181A1D` | Primary dark background; primary text and mark on light surfaces |
+| White | `#FFFFFF` | Cable & lettering on graphite (`~17.4:1` contrast); light surface background |
+| Orange | `#FF6B00` | Connector accent (`~6.1:1` on graphite; `~2.9:1` on white — **accent only**, never small text on light surfaces) |
+| Light Text Accent | `#C2410C` | Accessible orange-derived link/accent text on white surfaces |
+
+Full specification and licensing (MIT): [`docs/branding.md`](https://github.com/mmontielpz/jack/blob/main/docs/branding.md).

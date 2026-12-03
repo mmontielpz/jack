@@ -1,0 +1,25 @@
+---
+title: Security & Trust Model
+description: Cryptographic boundaries, least-privilege scopes, platform keystore differences, and explicit security disclosures.
+---
+
+JACK is engineered around explicit trust boundaries and least-privilege access.
+
+## Hard Security Boundaries
+
+- **Easy Pairing is `status.read`-only:** It **never** grants a remote shell, command execution, or file access. Manual SSH is a separate, explicitly configured path.
+- **Session-only authorization:** Pairing grants apply to the active session only (`This session only`) and fail closed immediately upon Host **Revoke Access** or disconnect.
+- **Channel-bound authentication:** TLS 1.3 (`rustls` Ed25519) + SPAKE2 bound via `RFC 9266` (`EXPORTER-Channel-Binding`) + 6-digit HKDF-SHA256 SAS verification + explicit Host **Approve / Deny** prompt.
+- **Strict network binding:** Binds to `127.0.0.1` by default; `Listen Network` permits only RFC1918 LAN, local virtual bridge, link-local, or CGNAT (`100.64.0.0/10`) interfaces and rejects `0.0.0.0` and public IPs.
+
+## Explicit Limitations & Disclosures
+
+| Area | Current State (`v0.2.0-rc.1`) |
+| --- | --- |
+| **Independent cryptographic audit** | **Not completed.** Experimental preview only ([`ADR-009`](https://github.com/mmontielpz/jack/blob/main/docs/product/easy-pairing/ADR.md)). |
+| **Platform keystores** | Windows uses per-user DPAPI (`CryptProtectData`); Linux & macOS preview builds use ephemeral in-memory keys (`InMemoryTestKeystore`) and never write plaintext private keys to disk (`TD-004`). |
+| **Installer signing** | macOS ARM64 `.dmg` is ad-hoc bundle-signed (`flags=0x2(adhoc)`), **not** Apple Developer ID notarized; Windows NSIS `.exe` is an unsigned preview (`TD-005`). |
+| **Cross-NAT relay** | Not implemented in V0.2 (deferred to V1.0). |
+| **Automated tests** | `10` Rust integration/negative tests (`easy-pairing`), `7` Tauri IPC tests, `12` React Vitest tests, `13` VM-grant/dogfood security tests. Automated tests do not substitute for a third-party audit. |
+
+Authoritative references: [Threat Model](https://github.com/mmontielpz/jack/blob/main/docs/product/easy-pairing/THREAT_MODEL.md) · [Pairing Protocol](https://github.com/mmontielpz/jack/blob/main/docs/product/easy-pairing/PAIRING_PROTOCOL.md) · [Security Policy](https://github.com/mmontielpz/jack/blob/main/SECURITY.md).

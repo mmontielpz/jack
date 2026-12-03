@@ -1,0 +1,28 @@
+---
+title: CLI Foundation
+description: Stable Bash CLI for named device registration, diagnostics, and interactive OpenSSH connectivity.
+---
+
+import { cliVersion } from '../../lib/canonical.mjs';
+
+The JACK CLI (`bin/jack`, version constant <code>{cliVersion()}</code>) is the stable foundation of JACK. It runs with **zero background daemon** and delegates transport and authentication directly to your existing **OpenSSH** and optional **Tailscale** installation.
+
+## Core Commands
+
+| Command | Purpose |
+| --- | --- |
+| `jack add <alias>` | Register a named device (interactive preview + confirmation, or `--non-interactive --yes`) |
+| `jack devices` | List configured devices and active default target |
+| `jack default <alias> --yes` | Set the default device target |
+| `jack status [alias]` | Inspect device reachability and configuration status |
+| `jack connect [alias]` (or `jack`) | Open an interactive OpenSSH session to the target device |
+| `jack doctor` / `jack diagnose` | Verify local prerequisites, config integrity, and connectivity diagnostics |
+| `jack uninstall` | Remove the `~/.local/bin/jack` symlink while preserving config, SSH keys, and `known_hosts` |
+
+## Safety Guarantees
+
+- **Zero credential storage:** Never stores SSH private keys, passphrases, or passwords.
+- **No silent system mutations:** Never alters `~/.ssh/known_hosts`, system packages, firewall rules, or background services.
+- **Explicit consent:** Setup and uninstall scripts require explicit `yes` confirmation.
+
+Full reference: [User Guide (`docs/guide.md`)](https://github.com/mmontielpz/jack/blob/main/docs/guide.md).

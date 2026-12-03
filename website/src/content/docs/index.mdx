@@ -1,0 +1,59 @@
+---
+title: Just Connect.
+description: JACK — Fast, verifiable, least-privilege device connectivity for developers, lab operators, and multi-OS workstation users.
+template: splash
+hero:
+  tagline: Your devices. Your network. Your control. A device connectivity toolkit combining a stable OpenSSH CLI with experimental read-only desktop pairing.
+  image:
+    html: '<img src="/jack/brand/logo.svg" alt="JACK — J-shaped audio cable symbol and wordmark" width="352" height="119" />'
+  actions:
+    - text: Getting Started
+      link: /jack/getting-started/
+    - text: Security & Trust Model
+      link: /jack/security/
+      variant: secondary
+    - text: GitHub Repository
+      link: https://github.com/mmontielpz/jack
+      variant: minimal
+---
+
+import { cliVersion, desktopVersion, milestone } from '../../lib/canonical.mjs';
+
+:::note[Release & Milestone Status]
+Latest stable CLI release: <code>v{cliVersion()}</code> ([GitHub Releases](https://github.com/mmontielpz/jack/releases/tag/v0.1.1)). Repository milestone: <code>v{milestone()}</code> (Experimental Release Candidate). Desktop & Easy Pairing bundle version: <code>{desktopVersion()}</code>. Licensed under [MIT](https://github.com/mmontielpz/jack/blob/main/LICENSE).
+:::
+
+## Two Complementary Layers
+
+1. **Stable CLI Foundation (`bin/jack`, <code>{cliVersion()}</code>):** Zero-daemon Bash CLI for device registration, diagnosis, and interactive OpenSSH sessions over direct LAN or optional Tailscale. Never stores passwords or private keys.
+2. **Experimental Desktop + Easy Pairing (`desktop/` + `easy-pairing/`, bundle <code>{desktopVersion()}</code>):** Rust/Tauri 2/React desktop preview for session-only, read-only (`status.read`) pairing via SPAKE2 + TLS 1.3 (`RFC 9266`) + 6-digit SAS + explicit Host approval. **Never grants a remote shell or file access.**
+
+## Verified Runtime Flow (Historical Qualification Captures)
+
+*Captures below are genuine runtime screenshots from `v0.2.0-rc.1` qualification builds (CachyOS Linux paired with a Windows 11 KVM guest; not final family acceptance):*
+
+<div class="shot-grid">
+  <figure class="shot-card">
+    <img src="/jack/screenshots/ep-01-home.png" alt="JACK Desktop Home screen showing Add Device, Share This Device, and Advanced Manual SSH" />
+    <figcaption>1. Auth Code-First Home (<code>ep-01-home.png</code>)</figcaption>
+  </figure>
+  <figure class="shot-card">
+    <img src="/jack/screenshots/ep-02-host-share.png" alt="JACK Desktop Share This Device screen showing Temporary Auth Code and Listen Network" />
+    <figcaption>2. Share This Device — 8-char code (<code>ep-02-host-share.png</code>)</figcaption>
+  </figure>
+  <figure class="shot-card">
+    <img src="/jack/screenshots/ep-03-verify-sas.png" alt="JACK Desktop Confirm 6-Digit SAS Code screen" />
+    <figcaption>3. Verify 6-Digit SAS &amp; Approve (<code>ep-03-verify-sas.png</code>)</figcaption>
+  </figure>
+  <figure class="shot-card">
+    <img src="/jack/screenshots/ep-04-connected.png" alt="JACK Desktop Connected screen showing status.read active session" />
+    <figcaption>4. Connected — <code>status.read</code> only (<code>ep-04-connected.png</code>)</figcaption>
+  </figure>
+</div>
+
+## Explicit Non-Goals
+
+- Not a full remote desktop product, VPN replacement, unattended administration platform, or autonomous cross-device agent framework.
+- Not affiliated with the [JACK Audio Connection Kit](https://jackaudio.org/) or unrelated packages named `jack`.
+
+[CLI Foundation](/jack/cli/) · [Desktop & Easy Pairing](/jack/desktop/) · [Platform Compatibility](/jack/compatibility/) · [Brand Assets](/jack/brand/)
