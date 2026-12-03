@@ -2,8 +2,9 @@
 
 **JACK — Just Connect.** The mark turns a 3.5 mm audio plug and cable into a
 capital J: a familiar connection gesture expressed as a minimal geometric symbol.
-It represents the name and connection intent, not audio functionality or a new
-product feature. JACK remains a Tailscale + OpenSSH terminal-access CLI.
+It represents the name and connection intent, not audio functionality or affiliation
+with the JACK Audio Connection Kit. JACK is a two-layer device connectivity toolkit
+combining an OpenSSH + optional Tailscale CLI with an experimental desktop Easy Pairing preview.
 
 The Product Owner approved the written direction: graphite, white, vivid orange,
 a J-shaped cable, an audio connector, and bold contemporary lettering. No concept

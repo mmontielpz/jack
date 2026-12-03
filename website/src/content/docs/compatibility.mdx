@@ -1,0 +1,23 @@
+---
+title: Platform Compatibility
+description: Evidence-grounded platform qualification matrix distinguishing CI build/smoke, KVM VM E2E, and physical hardware acceptance.
+---
+
+import { cliVersion, desktopVersion, milestone } from '../../lib/canonical.mjs';
+
+JACK (<code>v{milestone()}</code>, CLI <code>{cliVersion()}</code>, Desktop bundle <code>{desktopVersion()}</code>) strictly separates **CI build & smoke**, **KVM VM E2E**, and **physical hardware E2E**.
+
+## Qualification Matrix
+
+| Platform | CLI (`bin/jack`) | Desktop Preview (`0.1.0`) | CI Build & Smoke | Cross-Machine GUI E2E | Keystore & Signing |
+| --- | --- | --- | --- | --- | --- |
+| **Arch Linux / CachyOS (`x86_64`)** | Supported | Experimental RC (`.AppImage`) | **PASS** | **PASS** (Historical `Linux <-> Win11 KVM VM` & `Physical macOS -> Linux`) | Ephemeral RAM keystore (`TD-004`); LAN Host needs `ufw` rule (`TD-006`) |
+| **Ubuntu 24.04 LTS (`x86_64`, WSL2)** | Supported | Experimental RC (`.AppImage`, `.deb`) | **PASS** (`xvfb-run`) | **DEFERRED (`015`)** | glibc 2.39; ephemeral RAM keystore |
+| **Ubuntu 26.04 LTS (`x86_64`)** | Experimental RC | Experimental RC (`.AppImage`, `.deb`) | **PASS** (`xvfb-run` of 24.04 bundle) | **DEFERRED (`015`)** | Uses `ubuntu-24.04` bundle |
+| **macOS 15.7.7 (`arm64` Apple Silicon)** | Deferred for v0.2 (`v0.1.0`/`v0.1.1` tags) | Experimental RC (`.dmg`) | **PASS** (`codesign --verify --deep --strict`) | **PARTIAL** (Physical M-series Mac `Host -> Linux Client` PASS; reverse deferred to `015`) | Ad-hoc signed (`flags=0x2(adhoc)`), **not** notarized |
+| **Windows 11 (`x86_64`)** | SSH Target Only (or WSL2) | Experimental RC (`x64-setup.exe`) | **PASS** (NSIS install/uninstall smoke) | **PARTIAL** (Bidirectional KVM VM PASS; **physical Win11 hardware deferred to `015`**) | Persistent per-user DPAPI; unsigned NSIS preview |
+| **macOS Intel (`x86_64`)** | Unqualified | Unqualified | Manual dispatch only | **NOT_TESTED** | Excluded from default PR CI |
+
+:::caution[Historical Evidence vs. Final Acceptance]
+`Linux <-> Windows 11 KVM VM` and `Physical macOS Host -> Linux Client` are historical qualification evidence, **not** final three-OS family acceptance. Physical Windows 11, `Linux -> macOS`, and physical Ubuntu desktop remain **deferred to family dogfood campaign `015`**.
+:::
