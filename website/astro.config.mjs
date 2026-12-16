@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 const publish = process.env.JACK_PUBLISH === 'true';
 
 export default defineConfig({
-  site: 'https://mmontielpz.github.io',
+  site: 'https://miguelmontiel.com',
   base: '/jack',
   trailingSlash: 'always',
   integrations: [
@@ -16,7 +16,7 @@ export default defineConfig({
       customCss: ['./src/styles/theme.css'],
       head: [
         ...(publish ? [] : [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }]),
-        { tag: 'meta', attrs: { property: 'og:image', content: 'https://mmontielpz.github.io/jack/brand/social-preview.png' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://miguelmontiel.com/jack/brand/social-preview.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },

@@ -4,7 +4,7 @@
 
 **JACK** is a fast, verifiable, least-privilege device connectivity toolkit for developers, lab operators, and multi-OS workstation users working across **Linux**, **macOS**, and **Windows 11**.
 
-- **Documentation Website**: [mmontielpz.github.io/jack](https://mmontielpz.github.io/jack/)
+- **Documentation Website**: [miguelmontiel.com/jack](https://miguelmontiel.com/jack/)
 - **Latest Stable CLI Release**: [`v0.1.1`](https://github.com/mmontielpz/jack/releases/tag/v0.1.1) ([release notes](docs/release-notes-0.1.1.md)) · First Stable Release: [`v0.1.0`](https://github.com/mmontielpz/jack/releases/tag/v0.1.0) ([release notes](docs/release-notes-0.1.0.md))
 - **Current Milestone on `main` & `develop`**: **`v0.2.0-rc.1` Experimental Release Candidate** ([RC notes](docs/release-notes-0.2.0-rc.1.md) · [Engineering Case Study](docs/ENGINEERING-CASE-STUDY.md))
 - **License**: [MIT](LICENSE) · **Citation**: [`CITATION.cff`](CITATION.cff)

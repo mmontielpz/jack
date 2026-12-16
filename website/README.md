@@ -1,6 +1,6 @@
 # JACK Website
 
-Static documentation site built with Astro and Starlight, deployed to `https://mmontielpz.github.io/jack/`.
+Static documentation site built with Astro and Starlight, deployed to `https://miguelmontiel.com/jack/`.
 
 ## Local Commands
 
