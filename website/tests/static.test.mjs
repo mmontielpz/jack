@@ -33,7 +33,7 @@ test('nothing is loaded from another origin', () => {
     for (const [tag] of read(name).matchAll(
       /<(?:script|img|source|iframe|video|audio|embed|object|link)\b[^>]*>/gi,
     )) {
-      if (/^<link rel="canonical" href="https:\/\/mmontielpz\.github\.io\/jack\/[^"]*"\/?>$/.test(tag)) continue;
+      if (/^<link rel="canonical" href="https:\/\/miguelmontiel\.com\/jack\/[^"]*"\/?>$/.test(tag)) continue;
       if (/\b(?:src|href|data|srcset)\s*=\s*["']?\s*(?:https?:)?\/\//i.test(tag)) {
         external.push(`${name}: ${tag}`);
       }
